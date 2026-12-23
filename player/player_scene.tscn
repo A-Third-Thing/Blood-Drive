@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://burv07w35tgwm"]
 
-[ext_resource type="Script" uid="uid://biraeyj5pq1lb" path="res://player/player_movement.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://c5nk0a60mqo7d" path="res://player/PlayerCharacter.cs" id="2_ciewh"]
+[ext_resource type="Script" uid="uid://dlqbnyoicbli8" path="res://input/PlayerMovement.cs" id="2_k0emc"]
+[ext_resource type="Script" uid="uid://caq44b06e6am1" path="res://input/CameraControl.cs" id="3_qcawg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sh265"]
 albedo_color = Color(0.72351456, 2.3704395e-06, 7.70092e-07, 1)
@@ -18,9 +20,11 @@ albedo_color = Color(0.5764706, 1, 1, 1)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_0khpw"]
 
-[node name="Player" type="CharacterBody3D" unique_id=331115855]
+[node name="Player" type="CharacterBody3D" unique_id=331115855 node_paths=PackedStringArray("moveCalc", "camCtrl")]
 top_level = true
-script = ExtResource("1_3vyb7")
+script = ExtResource("2_ciewh")
+moveCalc = NodePath("PlayerMovement")
+camCtrl = NodePath("CameraControl")
 
 [node name="Pivot" type="Node3D" parent="." unique_id=173212495]
 
@@ -45,3 +49,11 @@ spring_length = 3.0
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=1196104350]
 transform = Transform3D(1, 0, 0, 0, 0.9063078, 0.4226183, 0, -0.4226183, 0.9063078, 0, 0, 0)
 fov = 100.0
+
+[node name="PlayerMovement" type="Node" parent="." unique_id=694835199]
+script = ExtResource("2_k0emc")
+metadata/_custom_type_script = "uid://dlqbnyoicbli8"
+
+[node name="CameraControl" type="Node" parent="." unique_id=782279644]
+script = ExtResource("3_qcawg")
+metadata/_custom_type_script = "uid://caq44b06e6am1"
