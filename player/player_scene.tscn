@@ -50,8 +50,9 @@ spring_length = 3.0
 transform = Transform3D(1, 0, 0, 0, 0.9063078, 0.4226183, 0, -0.4226183, 0.9063078, 0, 0, 0)
 fov = 100.0
 
-[node name="PlayerMovement" type="Node" parent="." unique_id=694835199]
+[node name="PlayerMovement" type="Node" parent="." unique_id=694835199 node_paths=PackedStringArray("CamCtrl")]
 script = ExtResource("2_k0emc")
+CamCtrl = NodePath("../CameraControl")
 metadata/_custom_type_script = "uid://dlqbnyoicbli8"
 
 [node name="CameraControl" type="Node" parent="." unique_id=782279644]

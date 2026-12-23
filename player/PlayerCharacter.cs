@@ -37,11 +37,7 @@ public partial class PlayerCharacter : CharacterBody3D
 			}
 		}
 
-		if (moveDir != Vector3.Zero)
-		{
-			moveDir = moveDir.Rotated(Vector3.Up, Rotation.Y).Normalized();
-			_pivot.LookAt(GlobalPosition + moveDir, Vector3.Up);
-		}
+		if (moveDir != Vector3.Zero)_pivot.LookAt(GlobalPosition + moveDir, Vector3.Up);
 
 		_targetVelocity.X = moveDir.X * moveCalc.BaseSpeed;
 		_targetVelocity.Z = moveDir.Z * moveCalc.BaseSpeed;

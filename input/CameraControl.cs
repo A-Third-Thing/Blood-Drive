@@ -1,5 +1,7 @@
 using Godot;
 using System;
+using System.ComponentModel;
+using System.Numerics;
 
 [GlobalClass]
 /// <summary>
@@ -19,7 +21,7 @@ public partial class CameraControl : Node
 
         if (@event is InputEventMouseMotion mouseMotion)
         {
-            Vector3 cameraRotation = CameraPivot.Rotation;
+            Godot.Vector3 cameraRotation = CameraPivot.Rotation;
             cameraRotation.X = Mathf.Clamp(
                 cameraRotation.X - mouseMotion.Relative.Y * MouseSensitivity,
                 MinPitch,
@@ -28,5 +30,27 @@ public partial class CameraControl : Node
             cameraRotation.Y = cameraRotation.Y - mouseMotion.Relative.X * MouseSensitivity;
             CameraPivot.Rotation = cameraRotation;
         }
+    }
+
+    public Basis GetFacingDirection()
+    {
+        return CameraPivot.GlobalBasis;
+    }
+
+    /// <summary>
+    /// Gets the direction the camera is facing, but only along the XZ planes.
+    /// </summary>
+    /// Useful for adjusting movement inputs.
+    /// <returns></returns>
+    public Basis GetFaceDirectionFlat()
+    {
+        Basis orientation = GetFacingDirection();
+
+        // Remove Y-components of XZ axes
+        orientation.X = new Godot.Vector3(orientation.X.X, 0f, orientation.X.Z).Normalized();
+        orientation.Y = Godot.Vector3.Up;
+        orientation.Z = new Godot.Vector3(orientation.Z.X, 0f, orientation.Z.Z).Normalized();
+
+        return orientation;
     }
 }
