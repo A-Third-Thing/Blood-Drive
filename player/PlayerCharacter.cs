@@ -40,7 +40,15 @@ public partial class PlayerCharacter : CharacterBody3D
 			}
 		}
 
-		if (moveDir != Vector3.Zero)_pivot.LookAt(GlobalPosition + moveDir, Vector3.Up);
+		if (moveDir != Vector3.Zero)
+		{
+			_pivot.LookAt(GlobalPosition + moveDir, Vector3.Up);
+			AnimPlayer.Play("walk");
+		}
+		else
+		{
+			AnimPlayer.Play("idle");
+		}
 
 		_targetVelocity.X = moveDir.X * MoveCalc.BaseSpeed;
 		_targetVelocity.Z = moveDir.Z * MoveCalc.BaseSpeed;
