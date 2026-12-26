@@ -57,13 +57,13 @@ bones/38/rotation = Quaternion(0.065403126, 0, 0, 0.99785894)
 [node name="CameraPivot" type="Marker3D" parent="." unique_id=2094508380]
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=96751206]
-transform = Transform3D(1, 0, 0, 0, 0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, 0, 2.46, 1.4)
+transform = Transform3D(1, 0, 0, 0, 0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, 0, 4, 2.4)
 shape = SubResource("SphereShape3D_0khpw")
 spring_length = 3.0
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=1196104350]
 transform = Transform3D(1, 0, 0, 0, 0.9063078, 0.4226183, 0, -0.4226183, 0.9063078, 2, 0.8716481, 1.9313805)
-fov = 100.0
+fov = 70.0
 
 [node name="PlayerMovement" type="Node" parent="." unique_id=694835199 node_paths=PackedStringArray("CamCtrl")]
 script = ExtResource("2_k0emc")

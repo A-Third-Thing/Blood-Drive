@@ -12,6 +12,12 @@ albedo_color = Color(0.16800001, 0.1808, 0.2, 1)
 material = SubResource("StandardMaterial3D_mf4mk")
 size = Vector3(100, 1, 100)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_gyc4i"]
+size = Vector3(16, 4, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cncnj"]
+size = Vector3(16, 4, 1)
+
 [node name="Map_Test" type="Node" unique_id=478234054]
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=1657971834]
@@ -28,3 +34,12 @@ transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 9, 0)
 shadow_enabled = true
 
 [node name="Player" parent="." unique_id=331115855 instance=ExtResource("1_errlg")]
+
+[node name="fence" type="StaticBody3D" parent="." unique_id=416420431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1.5, -16)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="fence" unique_id=65596091]
+shape = SubResource("BoxShape3D_gyc4i")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="fence" unique_id=926964564]
+mesh = SubResource("BoxMesh_cncnj")
