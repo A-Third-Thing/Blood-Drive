@@ -3,8 +3,9 @@ using System;
 
 public partial class PlayerCharacter : CharacterBody3D
 {
-	[Export] public Movement moveCalc {get;set;}
-	[Export] public CameraControl camCtrl {get;set;}
+	[Export] public Movement MoveCalc {get;set;}
+	[Export] public CameraControl CamCtrl {get;set;}
+	[Export] public AnimationPlayer AnimPlayer {get;set;}
 
 	private Node3D _pivot;
 	private Vector3 _targetVelocity = Vector3.Zero;
@@ -15,33 +16,35 @@ public partial class PlayerCharacter : CharacterBody3D
 		Input.MouseMode = Input.MouseModeEnum.Captured;
 		_pivot = GetNode<Node3D>("Pivot");
 
-		if (camCtrl != null && camCtrl.CameraPivot == null)
+		if (CamCtrl != null && CamCtrl.CameraPivot == null)
 		{
-			camCtrl.CameraPivot = GetNode<Node3D>("CameraPivot");
+			CamCtrl.CameraPivot = GetNode<Node3D>("CameraPivot");
 		} // TODO: Else report error
+
+		AnimPlayer.Play("idle");
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _PhysicsProcess(double delta)
 	{
-		if (moveCalc == null) return; // TODO: Report error
+		if (MoveCalc == null) return; // TODO: Report error
 
 		float dt = (float)delta;
-		Vector3 moveDir = moveCalc.CalcMoveDir();
+		Vector3 moveDir = MoveCalc.CalcMoveDir();
 
 		if (Input.IsActionPressed("player_move_jump")) {
 			if (IsOnFloor())
 			{
 				// Jump
-				_targetVelocity.Y = moveCalc.JumpImpulse;
+				_targetVelocity.Y = MoveCalc.JumpImpulse;
 			}
 		}
 
 		if (moveDir != Vector3.Zero)_pivot.LookAt(GlobalPosition + moveDir, Vector3.Up);
 
-		_targetVelocity.X = moveDir.X * moveCalc.BaseSpeed;
-		_targetVelocity.Z = moveDir.Z * moveCalc.BaseSpeed;
-		if (!IsOnFloor()) _targetVelocity.Y -= moveCalc.FallAccel * dt;
+		_targetVelocity.X = moveDir.X * MoveCalc.BaseSpeed;
+		_targetVelocity.Z = moveDir.Z * MoveCalc.BaseSpeed;
+		if (!IsOnFloor()) _targetVelocity.Y -= MoveCalc.FallAccel * dt;
 
 		Velocity = _targetVelocity;
 		MoveAndSlide();
@@ -49,7 +52,7 @@ public partial class PlayerCharacter : CharacterBody3D
 
     public override void _UnhandledInput(InputEvent @event)
     {
-        camCtrl.RotateCamera(@event);
+        CamCtrl.RotateCamera(@event);
     }
 
 
