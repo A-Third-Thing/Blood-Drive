@@ -8,7 +8,6 @@ public partial class PlayerCharacter : CharacterBody3D
 	[Export] public AnimationPlayer AnimPlayer {get;set;}
 
 	private Node3D _pivot;
-	private Vector3 _targetVelocity = Vector3.Zero;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -30,19 +29,31 @@ public partial class PlayerCharacter : CharacterBody3D
 		if (MoveCalc == null) return; // TODO: Report error
 
 		float dt = (float)delta;
-		Vector3 moveDir = MoveCalc.CalcMoveDir();
+		Vector3 currentVelo = Velocity;
 
+		// Vertical
+		if (!IsOnFloor()) currentVelo.Y -= MoveCalc.FallAccel * dt;
 		if (Input.IsActionPressed("player_move_jump")) {
 			if (IsOnFloor())
 			{
 				// Jump
-				_targetVelocity.Y = MoveCalc.JumpImpulse;
+				currentVelo.Y = MoveCalc.JumpImpulse;
 			}
 		}
 
-		if (moveDir != Vector3.Zero)
+		// Horizontal
+		Vector3 inputDir = MoveCalc.CalcMoveDir();
+		Vector3 inputVelo = inputDir * MoveCalc.BaseSpeed;
+
+		float accel = IsOnFloor() ? MoveCalc.GroundAccel : MoveCalc.AirAccel;
+
+		currentVelo.X = Mathf.MoveToward(currentVelo.X, inputVelo.X, accel * dt);
+		currentVelo.Z = Mathf.MoveToward(currentVelo.Z, inputVelo.Z, accel * dt);
+
+		// Animation
+		if (inputDir != Vector3.Zero)
 		{
-			_pivot.LookAt(GlobalPosition + moveDir, Vector3.Up);
+			_pivot.LookAt(GlobalPosition + inputDir, Vector3.Up);
 			AnimPlayer.Play("walk");
 		}
 		else
@@ -50,11 +61,7 @@ public partial class PlayerCharacter : CharacterBody3D
 			AnimPlayer.Play("idle");
 		}
 
-		_targetVelocity.X = moveDir.X * MoveCalc.BaseSpeed;
-		_targetVelocity.Z = moveDir.Z * MoveCalc.BaseSpeed;
-		if (!IsOnFloor()) _targetVelocity.Y -= MoveCalc.FallAccel * dt;
-
-		Velocity = _targetVelocity;
+		Velocity = currentVelo;
 		MoveAndSlide();
 	}
 

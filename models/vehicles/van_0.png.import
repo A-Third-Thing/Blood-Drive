@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ckgmbpkog1xpg"
-path.s3tc="res://.godot/imported/skeleton_0.png-16835e545fcde85fc6bdea034dfaae37.s3tc.ctex"
+uid="uid://cxn6wx0esvn5c"
+path.s3tc="res://.godot/imported/van_0.png-83c007eaa32f3660ff392d590df92dba.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,8 +14,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://skeleton_0.png"
-dest_files=["res://.godot/imported/skeleton_0.png-16835e545fcde85fc6bdea034dfaae37.s3tc.ctex"]
+source_file="res://models/vehicles/van_0.png"
+dest_files=["res://.godot/imported/van_0.png-83c007eaa32f3660ff392d590df92dba.s3tc.ctex"]
 
 [params]
 

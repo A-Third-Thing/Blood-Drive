@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ctmgoggokvb21"]
+
+[ext_resource type="Script" uid="uid://ba7bv53lhcyo0" path="res://vehicle/Vehicle.cs" id="1_mhs70"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_opyur"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mhs70"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1ktiy"]
+
+[node name="Vehicle" type="RigidBody3D" unique_id=412769680]
+script = ExtResource("1_mhs70")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=675329226]
+mesh = SubResource("BoxMesh_opyur")
+
+[node name="VanBoundingBox" type="Area3D" parent="." unique_id=734406934]
+
+[node name="BoundingBoxShape" type="CollisionShape3D" parent="VanBoundingBox" unique_id=1446243390]
+shape = SubResource("BoxShape3D_mhs70")
+
+[node name="VanCollision" type="CollisionShape3D" parent="." unique_id=138262610]
+shape = SubResource("BoxShape3D_1ktiy")
