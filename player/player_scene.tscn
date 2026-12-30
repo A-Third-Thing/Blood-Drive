@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://burv07w35tgwm"]
 
-[ext_resource type="Script" uid="uid://c5nk0a60mqo7d" path="res://input/playable/PlayerCharacter.cs" id="2_ciewh"]
-[ext_resource type="Script" uid="uid://dlqbnyoicbli8" path="res://input/PlayerMovement.cs" id="2_k0emc"]
-[ext_resource type="PackedScene" uid="uid://due6ehl7ckn34" path="res://models/skeleton.gltf" id="2_qcawg"]
-[ext_resource type="Script" uid="uid://caq44b06e6am1" path="res://input/CameraControl.cs" id="3_qcawg"]
-[ext_resource type="Script" uid="uid://blmflljsuckc1" path="res://input/PlayerInteractor.cs" id="5_0b6jt"]
+[ext_resource type="Script" uid="uid://c5nk0a60mqo7d" path="res://player/PlayerCharacter.cs" id="2_ciewh"]
+[ext_resource type="Script" uid="uid://dlqbnyoicbli8" path="res://scripts/input/PlayerMovement.cs" id="2_k0emc"]
+[ext_resource type="PackedScene" uid="uid://due6ehl7ckn34" path="res://models/skeleton/skeleton.gltf" id="2_qcawg"]
+[ext_resource type="Script" uid="uid://caq44b06e6am1" path="res://scripts/input/CameraControl.cs" id="3_qcawg"]
+[ext_resource type="Script" uid="uid://blmflljsuckc1" path="res://scripts/input/PlayerInteractor.cs" id="5_0b6jt"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_0khpw"]
 

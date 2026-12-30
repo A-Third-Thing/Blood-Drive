@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dqrjl7ewucsy1"]
 
-[ext_resource type="Script" uid="uid://biyntt6lgswnf" path="res://input/Interactable.cs" id="1_uwona"]
+[ext_resource type="Script" uid="uid://biyntt6lgswnf" path="res://traits/Interactable.cs" id="1_uwona"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yr21p"]
 

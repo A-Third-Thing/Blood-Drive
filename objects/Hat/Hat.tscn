@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dqvlvamkit2o7"]
 
 [ext_resource type="Script" uid="uid://b5vbd3f8lnn8x" path="res://objects/Hat/Hat.cs" id="1_f1rcg"]
-[ext_resource type="PackedScene" uid="uid://dqrjl7ewucsy1" path="res://objects/object_traits/interactable.tscn" id="2_l8yhl"]
+[ext_resource type="PackedScene" uid="uid://dqrjl7ewucsy1" path="res://traits/Interactable.tscn" id="2_l8yhl"]
 
 [sub_resource type="TorusMesh" id="TorusMesh_aoau7"]
 

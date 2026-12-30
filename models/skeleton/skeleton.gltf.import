@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://due6ehl7ckn34"
-path="res://.godot/imported/skeleton.gltf-55f356f1d1f0c2975ecf539a29dc3fdb.scn"
+path="res://.godot/imported/skeleton.gltf-5844f88704a17ff9bc85653c3352437e.scn"
 
 [deps]
 
-source_file="res://models/skeleton.gltf"
-dest_files=["res://.godot/imported/skeleton.gltf-55f356f1d1f0c2975ecf539a29dc3fdb.scn"]
+source_file="res://models/skeleton/skeleton.gltf"
+dest_files=["res://.godot/imported/skeleton.gltf-5844f88704a17ff9bc85653c3352437e.scn"]
 
 [params]
 
@@ -4162,7 +4162,7 @@ _subresources={
 "generate/shadow_meshes": 0,
 "lods/normal_merge_angle": 20.0,
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://models/skeleton.mesh",
+"save_to_file/fallback_path": "res://models/skeleton/skeleton.mesh",
 "save_to_file/path": "uid://vbvgbkmff3mr"
 }
 }

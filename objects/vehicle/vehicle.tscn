@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ctmgoggokvb21"]
 
-[ext_resource type="Script" uid="uid://ba7bv53lhcyo0" path="res://input/playable/VehicleCharacter.cs" id="1_mhs70"]
+[ext_resource type="Script" uid="uid://ba7bv53lhcyo0" path="res://objects/vehicle/VehicleCharacter.cs" id="1_mhs70"]
+[ext_resource type="PackedScene" uid="uid://dqrjl7ewucsy1" path="res://traits/Interactable.tscn" id="2_opyur"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_opyur"]
 size = Vector3(4, 4, 10)
@@ -8,8 +9,8 @@ size = Vector3(4, 4, 10)
 [sub_resource type="BoxShape3D" id="BoxShape3D_1ktiy"]
 size = Vector3(4, 4, 10)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_mhs70"]
-size = Vector3(4.5, 10, 10.5)
+[sub_resource type="BoxShape3D" id="BoxShape3D_0b6jt"]
+size = Vector3(8, 6, 12)
 
 [node name="Vehicle" type="RigidBody3D" unique_id=412769680]
 script = ExtResource("1_mhs70")
@@ -22,10 +23,10 @@ mesh = SubResource("BoxMesh_opyur")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
 shape = SubResource("BoxShape3D_1ktiy")
 
-[node name="VehicleArea" type="Area3D" parent="." unique_id=734406934]
+[node name="Interactable" parent="." unique_id=1866919583 instance=ExtResource("2_opyur")]
 
-[node name="VehicleAreaShape" type="CollisionShape3D" parent="VehicleArea" unique_id=1446243390]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
-shape = SubResource("BoxShape3D_mhs70")
+[node name="InteractionShape3D" parent="Interactable" index="0" unique_id=495368103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = SubResource("BoxShape3D_0b6jt")
 
-[connection signal="body_entered" from="VehicleArea" to="." method="_on_vehicle_area_entered"]
+[editable path="Interactable"]
