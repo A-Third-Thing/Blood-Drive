@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ctmgoggokvb21"]
 
-[ext_resource type="Script" uid="uid://ba7bv53lhcyo0" path="res://vehicle/Vehicle.cs" id="1_mhs70"]
+[ext_resource type="Script" uid="uid://ba7bv53lhcyo0" path="res://input/playable/VehicleCharacter.cs" id="1_mhs70"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_opyur"]
 size = Vector3(4, 4, 10)

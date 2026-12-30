@@ -8,6 +8,9 @@ public partial class PlayerCharacter : CharacterBody3D
 	[Export] public AnimationPlayer AnimPlayer {get;set;}
 
 	private Node3D _pivot;
+	private Node3D _currentVehicle = null;
+	private Vector3 _lastVehiclePos = Vector3.Zero;
+	private Vector3 _vehicleVelocity = Vector3.Zero;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -70,5 +73,9 @@ public partial class PlayerCharacter : CharacterBody3D
         CamCtrl.RotateCamera(@event);
     }
 
-
+	public void EnterVehicle(Node3D vehicle)
+	{
+		
+	}
+	
 }

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bpvaysve48rpv"]
 
 [ext_resource type="PackedScene" uid="uid://burv07w35tgwm" path="res://player/player_scene.tscn" id="1_8lrr4"]
+[ext_resource type="PackedScene" uid="uid://dqvlvamkit2o7" path="res://objects/hat.tscn" id="2_wn8qc"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qcawg"]
 rough = true
@@ -75,3 +76,6 @@ shape = SubResource("BoxShape3D_gyc4i")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="moving_plane" unique_id=2037536588]
 mesh = SubResource("BoxMesh_cncnj")
+
+[node name="Hat" parent="." unique_id=250292539 instance=ExtResource("2_wn8qc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 6)

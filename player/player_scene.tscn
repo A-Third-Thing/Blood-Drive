@@ -1,15 +1,19 @@
 [gd_scene format=3 uid="uid://burv07w35tgwm"]
 
-[ext_resource type="Script" uid="uid://c5nk0a60mqo7d" path="res://player/PlayerCharacter.cs" id="2_ciewh"]
+[ext_resource type="Script" uid="uid://c5nk0a60mqo7d" path="res://input/playable/PlayerCharacter.cs" id="2_ciewh"]
 [ext_resource type="Script" uid="uid://dlqbnyoicbli8" path="res://input/PlayerMovement.cs" id="2_k0emc"]
 [ext_resource type="PackedScene" uid="uid://due6ehl7ckn34" path="res://models/skeleton.gltf" id="2_qcawg"]
 [ext_resource type="Script" uid="uid://caq44b06e6am1" path="res://input/CameraControl.cs" id="3_qcawg"]
+[ext_resource type="Script" uid="uid://blmflljsuckc1" path="res://input/PlayerInteractor.cs" id="5_0b6jt"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_0khpw"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_onrkg"]
 radius = 0.4
 height = 2.1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uwona"]
+size = Vector3(3, 3, 3)
 
 [node name="Player" type="CharacterBody3D" unique_id=331115855 node_paths=PackedStringArray("MoveCalc", "CamCtrl", "AnimPlayer")]
 top_level = true
@@ -77,5 +81,14 @@ metadata/_custom_type_script = "uid://caq44b06e6am1"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1564041183]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 1.4, 0)
 shape = SubResource("CapsuleShape3D_onrkg")
+
+[node name="InteractionRay" type="ShapeCast3D" parent="." unique_id=862877680]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_uwona")
+target_position = Vector3(0, 0, -1)
+collision_mask = 2
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("5_0b6jt")
 
 [editable path="Pivot"]

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dqvlvamkit2o7"]
+
+[ext_resource type="PackedScene" uid="uid://dqrjl7ewucsy1" path="res://objects/object_traits/interactable.tscn" id="1_8som2"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_aoau7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rharu"]
+size = Vector3(4, 3, 4)
+
+[node name="Hat" type="Node3D" unique_id=250292539]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=228395898]
+mesh = SubResource("TorusMesh_aoau7")
+
+[node name="Interactable" parent="." unique_id=1866919583 instance=ExtResource("1_8som2")]
+PromptText = "Wear Hat"
+
+[node name="InteractionShape3D" parent="Interactable" index="0" unique_id=495368103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_rharu")
+
+[editable path="Interactable"]
