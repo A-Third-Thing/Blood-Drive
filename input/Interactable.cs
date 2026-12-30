@@ -6,7 +6,7 @@ public partial class Interactable : Area3D
 {
     [Signal] public delegate void InteractedEventHandler(Node3D interactor);
     [Export] public String PromptText {get;set;} = "Interact";
-    [Export] public bool IsEnabled {get;set;} = true;
+    [Export] public bool IsEnabled {get; internal set;} = true;
     // the key used to interact with this, in case we do multiple keybindings
     [Export] String Keybind {get;set;} = "player_interact";
 
@@ -26,5 +26,19 @@ public partial class Interactable : Area3D
     {
         if (!IsEnabled) return;
         EmitSignal(SignalName.Interacted, interactor);
+    }
+
+    public void Enable()
+    {
+        if (IsEnabled) return;
+        IsEnabled = true;
+        PromptLabel.Visible = true;
+    }
+
+    public void Disable()
+    {
+        if (!IsEnabled) return;
+        IsEnabled = false;
+        PromptLabel.Visible = false;
     }
 }
